@@ -1,0 +1,49 @@
+name: Deploy to EC2
+
+on:
+  workflow_call:
+    inputs:
+      compose-file:
+        description: 'Path to docker-compose file on EC2'
+        required: false
+        type: string
+        default: '/home/ubuntu/openclaw/docker-compose.yml'
+      service-name:
+        description: 'Service name to restart (blank = all)'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      TAILSCALE_AUTHKEY:
+        required: true
+      EC2_SSH_KEY:
+        required: true
+      EC2_HOST:
+        required: true
+      EC2_USER:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ''
+          oauth-secret: ''
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd $(dirname ${{ inputs.compose-file }})
+            docker compose pull ${{ inputs.service-name }}
+            docker compose up -d ${{ inputs.service-name }}
+            docker image prune -f
+            echo "Deploy complete: $(date)"

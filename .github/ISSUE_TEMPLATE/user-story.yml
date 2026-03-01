@@ -1,0 +1,44 @@
+name: User Story
+description: A user-facing capability
+labels: ["type:user-story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before writing this story, ensure a [Product Canvas](https://github.com/sunj-labs/platform-docs/tree/main/strategy/templates/product-canvas.md) exists for this initiative.**
+        **Reference the [Design Principles](https://github.com/sunj-labs/platform-docs/tree/main/design/design-principles.md) when specifying acceptance criteria.**
+  - type: textarea
+    id: story
+    attributes:
+      label: User Story
+      placeholder: "As a [persona], I want [capability], so that [outcome]."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: "Given... When... Then..."
+    validations:
+      required: true
+  - type: textarea
+    id: design-notes
+    attributes:
+      label: Design Notes
+      description: "Reference objects from the object model. Note which component patterns apply."
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: true
+  - type: input
+    id: spec-link
+    attributes:
+      label: Spec Link
+      placeholder: "/specs/SPEC-NNN-feature-name.md"

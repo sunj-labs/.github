@@ -1,0 +1,45 @@
+name: Spec
+description: A specification document that needs writing or review
+labels: ["type:spec"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specs live in each repo's `/specs` directory. Use the [spec template](https://github.com/sunj-labs/platform-docs/tree/main/strategy/templates/spec-template.md).
+        **Rule:** No issue over size:M ships without a spec.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why does this spec need to exist? What triggered it?
+    validations:
+      required: true
+  - type: input
+    id: canvas-link
+    attributes:
+      label: Canvas / PR-FAQ Reference
+      placeholder: "Link to product canvas or PR/FAQ"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What does this spec cover? What is explicitly excluded?
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open Questions
+      description: What must be resolved before implementation?
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - M
+        - L
+        - XL
+    validations:
+      required: true
